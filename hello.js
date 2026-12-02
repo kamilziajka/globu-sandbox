@@ -1,3 +1,7 @@
-const name = process.argv[2];
+const args = process.argv.slice(2);
+const shout = args.includes('--shout');
+const name = args.find((arg) => arg !== '--shout');
 
-console.log(name ? `Hello, ${name}, from Globu` : 'Hello from Globu');
+const greeting = name ? `Hello, ${name}, from Globu` : 'Hello from Globu';
+
+console.log(shout ? greeting.toUpperCase() : greeting);
